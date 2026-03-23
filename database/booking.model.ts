@@ -1,4 +1,6 @@
 import mongoose, { Document, Model, Schema, Types } from "mongoose";
+// Direct import ensures the Event model is registered regardless of module load order.
+import Event from "./event.model";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -47,9 +49,7 @@ BookingSchema.pre<IBooking>("save", async function (next) {
   // Verify the referenced Event exists before persisting the booking.
   // This guards against orphaned bookings caused by stale or incorrect IDs.
   if (this.isModified("eventId")) {
-    const eventExists = await mongoose.models.Event?.exists({
-      _id: this.eventId,
-    });
+    const eventExists = await Event.exists({ _id: this.eventId });
 
     if (!eventExists) {
       return next(

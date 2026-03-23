@@ -55,7 +55,14 @@ export async function connectToDatabase(): Promise<Mongoose> {
     });
   }
 
-  // Await the pending connection promise and cache the resolved connection.
-  cached.conn = await cached.promise;
+  try {
+    // Await the pending promise and cache the resolved connection only on success.
+    cached.conn = await cached.promise;
+  } catch (error) {
+    // Clear the failed promise so the next call starts a fresh connection attempt.
+    cached.promise = null;
+    throw error;
+  }
+
   return cached.conn;
 }

@@ -54,7 +54,7 @@ function toNormalisedTime(raw: string): string {
   const trimmed = raw.trim();
 
   // Match optional AM/PM suffix
-  const match = trimmed.match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+  const match = trimmed.match(/^(\d{1,2}):(\d{1,2})(?:\s*(AM|PM))?$/i);
   if (!match) {
     throw new Error(`Invalid time value: "${raw}". Expected formats: "HH:MM", "H:MM AM/PM"`);
   }
